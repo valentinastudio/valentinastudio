@@ -1,0 +1,119 @@
+[
+  {
+    "inventario": "001",
+    "titulo": "Uno de ellos sí sabe y no te va a decir",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "115 x 115 cm",
+    "precio": 36200,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "002",
+    "titulo": "Uno le dijo al otro pero no sabemos quién le dijo a quién",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "50 x 60 cm",
+    "precio": 16900,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "003",
+    "titulo": "Y si se metieron con ellos...",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "70 x 100 cm",
+    "precio": 26000,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "004",
+    "titulo": "Pollo en perro",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "40 x 50 cm",
+    "precio": 16900,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "005",
+    "titulo": "¿Cómo llegó él ahí?",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "230 x 140 cm",
+    "precio": 35150,
+    "estado": "Vendido"
+  },
+  {
+    "inventario": "006",
+    "titulo": "Sí, pero ni siquiera es su sombrero",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "45 x 30 cm",
+    "precio": 10200,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "007",
+    "titulo": "Conejo en caballo",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "50 x 60 cm",
+    "precio": 16900,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "008",
+    "titulo": "El que se baje, pierde",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "40 x 60 cm",
+    "precio": 17500,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "009",
+    "titulo": "Cualquiera de ellos",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "40 x 50 cm",
+    "precio": 16900,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "010",
+    "titulo": "Dálmata en bota",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "80 x 100 cm",
+    "precio": 27600,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "011",
+    "titulo": "Zapatitos",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "35 x 45 cm (con marco)",
+    "precio": 11000,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "012",
+    "titulo": "Vaquero en vaca",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "70 x 70 cm",
+    "precio": 24300,
+    "estado": "Disponible"
+  },
+  {
+    "inventario": "013",
+    "titulo": "¿Viene o va?",
+    "anio": 2026,
+    "tecnica": "Acrílico sobre lienzo",
+    "medidas": "40 x 50 cm",
+    "precio": 16900,
+    "estado": "Disponible"
+  }
+]
