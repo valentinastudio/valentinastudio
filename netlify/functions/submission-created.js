@@ -112,6 +112,7 @@ exports.handler = async (event) => {
   const nombre = String(d.nombre || "").trim().slice(0, 80) || "";
   const email = String(d.email || "").trim();
   const mensaje = String(d.mensaje || "").trim().slice(0, 2000);
+  const telefono = String(d.telefono || "").trim().slice(0, 30);
   const tituloConsultado = String(d.obra || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { statusCode: 200, body: "correo inválido" };
 
@@ -129,7 +130,7 @@ exports.handler = async (event) => {
         replyTo: { email },
         subject: `Nueva consulta: ${obra ? obra.titulo : tituloConsultado || "(sin pieza)"}`,
         textContent:
-          `Nombre: ${nombre}\nCorreo: ${email}\nPieza: ${tituloConsultado}\n` +
+          `Nombre: ${nombre}\nCorreo: ${email}\nWhatsApp: ${telefono || "(no lo dejó)"}\nPieza: ${tituloConsultado}\n` +
           `${obra ? "" : "OJO: no encontré esta pieza en mi lista, así que NO se mandó correo automático. Contéstale tú.\n"}` +
           `Mensaje: ${mensaje || "(vacío)"}`,
       });
@@ -140,9 +141,7 @@ exports.handler = async (event) => {
 
     const vendida = String(obra.estado).toLowerCase() === "vendido";
     const texto = vendida ? textoVendida(nombre || "", obra) : textoDisponible(nombre || "", obra);
-    const asunto = vendida
-      ? `Sobre "${obra.titulo}"`
-      : `¡Gracias por tu interés en "${obra.titulo}"!`;
+    const asunto = "Gracias por tu interés en mi obra";
 
     await brevo({
       sender,
