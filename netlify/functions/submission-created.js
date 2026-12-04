@@ -1,11 +1,13 @@
 // Se ejecuta sola cada vez que alguien envía un formulario en el sitio.
-// Si es el formulario "consulta-obra", manda un correo automático con los datos de la pieza.
+// - "consulta-obra": manda un correo automático con los datos de la pieza.
+// - "drop-lista":    manda un correo de bienvenida a quien se apunta a la lista del drop.
 
 const obras = require("./obras.json");
 
 const FROM_EMAIL = "obras@valentinastudio.com.mx";
 const FROM_NAME = "Valentina Ferraez";
 const WHATSAPP = "+52 55 2558 8621";
+const SITIO = "https://valentinastudio.com.mx";
 
 // Variables que se configuran en Netlify (no en el código):
 //   BREVO_API_KEY   clave de Brevo
@@ -102,12 +104,85 @@ async function brevo(payload) {
   }
 }
 
+
+// ---------- Bienvenida a la lista del drop ----------
+const ASUNTO_BIENVENIDA = "¡Ya estás en la lista!";
+
+const PARRAFOS_BIENVENIDA = [
+  "¡Hola!",
+  "¡Gracias por inscribirte a mi lista para mi primer drop de arte! Me emociona mucho que quieras estar al pendiente de mi trabajo.",
+  "Te cuento qué viene:",
+  "Mi obra se va a exponer por primera vez en la feria Artefacto, en la Ciudad de México, del 4 al 7 de febrero en Estación Indianilla. Después de la feria voy a subir a mi página todas las obras que sigan disponibles.",
+  "Para que no se te pase, el día antes de subirlas te voy a mandar un correo. Así vas a poder entrar primero y escoger con calma si es que una de mis obras te interesa.",
+  "Y no te preocupes del spam, solo te escribiré cuando haya algo que valga la pena contarte. Mientras tanto, si quieres ver cómo se hacen las piezas, voy compartiendo el proceso en Instagram: @valentina.studio___",
+  "Un abrazo,\nValentina",
+];
+
+function textoBienvenida() {
+  return (
+    PARRAFOS_BIENVENIDA.join("\n\n") +
+    `\n\n${SITIO.replace("https://", "")}\n\n` +
+    "Si ya no quieres recibir mis correos, respóndeme este mensaje con la palabra \"baja\" y te quito de la lista."
+  );
+}
+
+function htmlBienvenida() {
+  const p = (t) =>
+    `<p style="margin:0 0 18px 0;">${esc(t).replace(/\n/g, "<br>").replace(
+      "@valentina.studio___",
+      `<a href="https://instagram.com/valentina.studio___" style="color:#88191B;">@valentina.studio___</a>`
+    )}</p>`;
+  return `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(ASUNTO_BIENVENIDA)}</title></head>
+<body style="margin:0;padding:0;background:#F4E7DC;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4E7DC;">
+<tr><td align="center" style="padding:28px 12px;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
+    <tr><td align="center" style="padding:0 0 22px 0;">
+      <a href="${SITIO}"><img src="${SITIO}/assets/email/logo.png" width="220" alt="Valentina" style="display:block;border:0;width:220px;max-width:70%;height:auto;"></a>
+    </td></tr>
+    <tr><td style="padding:0 20px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7;color:#3A2A1E;">
+      ${PARRAFOS_BIENVENIDA.map(p).join("\n      ")}
+    </td></tr>
+    <tr><td style="padding:14px 0 0 0;">
+      <a href="${SITIO}"><img src="${SITIO}/assets/email/banner.jpg" width="600" alt="Obras de Valentina Ferraez" style="display:block;border:0;width:100%;max-width:600px;height:auto;"></a>
+    </td></tr>
+    <tr><td align="center" style="padding:16px 20px 0 20px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#7a6a5a;">
+      <a href="${SITIO}" style="color:#88191B;text-decoration:none;">valentinastudio.com.mx</a><br>
+      Si ya no quieres recibir mis correos, respóndeme con la palabra “baja” y te quito de la lista.
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body></html>`;
+}
+
+async function bienvenidaLista(d) {
+  const email = String(d.email || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { statusCode: 200, body: "correo inválido" };
+  const reply = process.env.REPLY_TO_EMAIL;
+  try {
+    await brevo({
+      sender: { name: FROM_NAME, email: FROM_EMAIL },
+      to: [{ email }],
+      ...(reply ? { replyTo: { email: reply } } : {}),
+      subject: ASUNTO_BIENVENIDA,
+      textContent: textoBienvenida(),
+      htmlContent: htmlBienvenida(),
+    });
+    return { statusCode: 200, body: "bienvenida enviada" };
+  } catch (err) {
+    console.error(err);
+    return { statusCode: 200, body: "error al enviar" };
+  }
+}
+
 exports.handler = async (event) => {
   const body = JSON.parse(event.body || "{}").payload || {};
-  if (body.form_name !== "consulta-obra") return { statusCode: 200, body: "otro formulario" };
-
   const d = body.data || {};
   if (d["bot-field"]) return { statusCode: 200, body: "spam" };
+  if (body.form_name === "drop-lista") return bienvenidaLista(d);
+  if (body.form_name !== "consulta-obra") return { statusCode: 200, body: "otro formulario" };
 
   const nombre = String(d.nombre || "").trim().slice(0, 80) || "";
   const email = String(d.email || "").trim();
